@@ -138,6 +138,10 @@ Whether or not the two arguments are equivalent
 
 ## function
 
+#### flip :: forall (t -> u -> v) -> (u -> t -> v)
+
+The input binary function with its two arguments flipped in order
+
 #### id :: forall t. t -> t
 
 The value passed in
