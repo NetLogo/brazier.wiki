@@ -108,7 +108,7 @@ A copy of the input array with each of the duplicate items removed, where identi
 
 #### zip :: forall t u. Array t -> Array u -> Array (t, u)
 
-An array where each item at index *n* is the *n*th item of the first array, paired with the *n*th item of the second array, where the maximum *n* is the lowest maximum *n* between the two arrays; items is either array that are at indexes above the maximum *n* are dropped
+An array where each item at index *n* is the *n*th item of the first array, paired with the *n*th item of the second array, where the maximum *n* is the lowest maximum *n* between the two arrays; items in either array that are at indexes above the maximum *n* are dropped
 
 ## equals
 
