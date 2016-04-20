@@ -2,89 +2,89 @@
 
 #### all :: forall t. (t -> Boolean) -> Array t -> Boolean
 
-Whether or not the predicate (first argument) holds for all values within the array (second argument)
+Whether or not the predicate (1) holds for all values within the array (2)
 
 #### contains :: forall t. t -> Array t -> Boolean
 
-Whether or not the array (second argument) contains the first argument
+Whether or not the array (2) contains the element (1)
 
 #### countBy :: forall t. (t -> String) -> Array t -> Object Number
 
-Partitions the array (second argument) into a dictionary of keys (from mapping the values using the first argument) to the number of items that mapped in that way
+An object, such that the function (1) maps the items of the array (2) to the object's keys, and any given key's corresponding value is the number of items from the array that mapped to that key
 
 #### difference :: forall t. Array t -> Array t -> Array t
 
-A copy of the first array with the items of the second array removed from it
+A copy of the first array (1), with the items of the second array (2) removed from it
 
 #### exists :: forall t. (t -> Boolean) -> Array t -> Boolean
 
-Whether or not any item within the array (second argument) meets the criteria of the first argument
+Whether or not any item within the array (2) meets the given criteria (1)
 
 #### filter :: forall t. (t -> Boolean) -> Array t -> Array t
 
-A copy of the second argument with only the items that meet the criteria of the first argument
+A copy of the array (2), containing only the items that meet the criteria (1)
 
 #### find :: forall t. (t -> Boolean) -> Array t -> t
 
-The first item within the array (second argument) that meets the criteria of the first argument; `undefined` if no such thing can be found
+The first item within the array (2) that meets the criteria (1); `undefined` if no such thing can be found
 
 #### findIndex :: forall t. (t -> Boolean) -> Array t -> Number
 
-The first index at which an item in the array (second argument) meets the criteria of the first argument; `undefined` if no such thing can be found
+The first index at which an item in the array (2) meets the criteria (1); `undefined` if no such thing can be found
 
 #### flatMap :: forall t u. (t -> Array u) -> Array t -> Array u
 
-Functionally, a copy of the array (second argument) with each item mapped according to the first argument, and then subjected to a one-level flattening; equivalent to a monadic `bind` operation
+Functionally, a copy of the array (2) with each item mapped according to the function (1), and then subjected to a one-level flattening; equivalent to a monadic `bind` operation
 
 #### flattenDeep :: forall t u. Array t -> Array u
 
-A deep flattening of the argument, such that it has no elements that are arrays
+A deep flattening of input array (1), such that it has no remaining elements that are arrays
 
 #### foldl :: forall t u. (u,t -> u) -> u -> Array t -> u
 
-A left fold of the array (third argument), such that the first argument is applied to each item of the array, from left to right, building an accumulator that is initialized to the value of the second accumulator
+A left fold of the array (3), such that the combination function (1) is applied to each item of the array, from left to right, building an accumulator from the initial value (2)
 
 #### forEach :: forall t. (t -> ()) -> Array t -> ()
 
-The unit value, but not before running the function (first argument) on each element of the array (second argument) sequentially
+The value `undefined`, but not before running the function (1) on each element of the array (2) sequentially
 
 #### head :: forall t. Array t -> t
 
-The first item of the array; `undefined` if an empty array
+The first item of the array (1); `undefined` if an empty array
 
 #### headAndTail :: forall t. Array t -> (t, Array t)
 
-A pair of the first item of the array (`undefined` if an empty array) and an array of all other items in the array (an empty array if the array is empty)
+A pair of the first item of the array (1) (`undefined` if an empty array) and an array of all other items in the array (1) (an empty array if the array is empty)
 
 #### isEmpty :: forall t. Array t -> Boolean
 
-Whether or not the input array contains any elements
+Whether or not the input array (1) contains any elements
 
 #### last :: forall t. Array t -> t
 
-The last item of the array; `undefined` if an empty array
+The last item of the array (1); `undefined` if an empty array
 
 #### length :: forall t. Array t -> Number
 
-The number of items in the input array
+The number of items in the input array (1)
 
 #### map :: forall t u. (t -> u) -> Array t -> Array u
 
-A copy of the array (second argument) with the first argument applied to each item
+A copy of the array (2) with the mapping function (1) applied to each item
 
 #### maxBy :: forall t. (t -> Number) -> Array t -> t
 
-The item of the array that generates the largest number when the first argument is applied to it; `undefined` if an empty array
+The item of the array (2) that generates the largest number when the function (1) is applied to it; `undefined` if an empty array
 
 #### sortBy :: forall t. (t -> Comparable) -> Array t -> Array t
 
-A copy of the array (second) argument, sorted from least to greatest by the criteria given by the first argument
+A copy of the array (2), sorted from least to greatest by the criteria (1)
 
 Note: `Comparable` includes all values for which the standard JavaScript comparison operators are defined
 
 #### sortedIndexBy :: forall t. (t -> Comparable) -> Array t -> t -> Number
 
-The lowest index at which the item (third argument) can be inserted into the array (second argument) while stay maintaining the sort order, as defined by the sorting function (first argument)
+The lowest index at which the item (3) can be inserted into the array (2) while still maintaining the sort order, as defined by the sorting function (1)
 
 Note: Assumes that the array is already sorted in terms of the sorting function
 
@@ -92,23 +92,23 @@ Note: `Comparable` includes all values for which the standard JavaScript compari
 
 #### tail :: forall t. Array t -> Array t
 
-A sequential array of all items of the input array but the first item
+A sequential array of all items of the input array (1) but the first item
 
 #### toObject :: forall t. Array (String, t) -> Object t
 
-Treating each pair in the input array as a key-value pair, an object composed from mapping each of those keys to its corresponding pair
+Treating each pair in the input array (1) as a key-value pair, an object composed from mapping each of those keys to its corresponding value
 
 #### unique :: forall t. Array t -> Array t
 
-A copy of the input array with each of the duplicate items removed
+A copy of the input array (1) with all redundant items removed
 
 #### uniqueBy :: forall t u. (t -> u) -> Array t -> Array t
 
-A copy of the input array with each of the duplicate items removed, where identity is defined for each item by applying it to the first argument
+A copy of the input array (2) with all redundant items removed, where each item's identity is defined by the mapping function (1)
 
 #### zip :: forall t u. Array t -> Array u -> Array (t, u)
 
-An array where each item at index *n* is the *n*th item of the first array, paired with the *n*th item of the second array, where the maximum *n* is the lowest maximum *n* between the two arrays; items in either array that are at indexes above the maximum *n* are dropped
+An array where each item at index *n* is the *n*th item of the first array (1), paired with the *n*th item of the second array (2), where the maximum *n* is the lowest maximum *n* between the two arrays; items in either array that are at indexes above the maximum *n* are dropped
 
 ## equals
 
@@ -158,11 +158,11 @@ The sum of the two arguments
 
 #### rangeTo :: Number -> Number -> Array Number
 
-The sequence of numbers from the first argument up to (and including) the second argument
+The sequence of numbers from the start (1) up to (and including) the end (2)
 
 #### rangeUntil :: Number -> Number -> Array Number
 
-The sequence of numbers from the first argument up to (but **not** including) the second argument
+The sequence of numbers from the start (1) up to (but **not** including) the end (2)
 
 ## object
 
