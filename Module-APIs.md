@@ -138,7 +138,7 @@ Whether or not the two arguments are equivalent
 
 ## function
 
-#### flip :: forall (t -> u -> v) -> (u -> t -> v)
+#### flip :: forall t u v. (t -> u -> v) -> (u -> t -> v)
 
 The input binary function with its two arguments flipped in order
 
