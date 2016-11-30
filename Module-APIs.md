@@ -158,7 +158,7 @@ The result of calling the function (1) with the value (2) as its sole argument.
 
 A function that always returns the argument
 
-#### curry :: (? -> ?) -> Function?
+#### curry :: Function? -> (? -> ?)
 
 The argument, but where the argument required a single *n*-argument application, instead requiring *n* single-argument applications
 
@@ -178,7 +178,7 @@ A function that is the left-to-right composition of all functions passed as argu
 
 A pair, where the first item is the result of applying the item (3) to the first function (1), and the second item is the result of applying the item (3) to the second function (2)
 
-#### uncurry :: Function? -> (? -> ?)
+#### uncurry :: (? -> ?) -> Function?
 
 The argument, but, where the argument required *n* single-argument applications, instead requiring a single *n*-argument application
 
