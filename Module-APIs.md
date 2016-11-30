@@ -28,13 +28,13 @@ Whether or not any item within the array (2) meets the given criteria (1)
 
 A copy of the array (2), containing only the items that meet the criteria (1)
 
-#### find :: forall t. (t -> Boolean) -> Array t -> t
+#### find :: forall t. (t -> Boolean) -> Array t -> Maybe t
 
-The first item within the array (2) that meets the criteria (1); `undefined` if no such thing can be found
+A `Something` containing the first item within the array (2) that meets the criteria (1); `None` if no such thing can be found
 
-#### findIndex :: forall t. (t -> Boolean) -> Array t -> Number
+#### findIndex :: forall t. (t -> Boolean) -> Array t -> Maybe Number
 
-The first index at which an item in the array (2) meets the criteria (1); `undefined` if no such thing can be found
+A `Something` containing the first index at which an item in the array (2) meets the criteria (1); `None` if no such thing can be found
 
 #### flatMap :: forall t u. (t -> Array u) -> Array t -> Array u
 
@@ -52,21 +52,17 @@ A left fold of the array (3), such that the combination function (1) is applied 
 
 The value `undefined`, but not before running the function (1) on each element of the array (2) sequentially
 
-#### head :: forall t. Array t -> t
+#### head :: forall t. Array t -> Maybe t
 
-The first item of the array (1); `undefined` if an empty array
-
-#### headAndTail :: forall t. Array t -> (t, Array t)
-
-A pair of the first item of the array (1) (`undefined` if an empty array) and an array of all other items in the array (1) (an empty array if the array is empty)
+If the array isn't empty, a `Something` containing the first item of the array (1); otherwise, `None`
 
 #### isEmpty :: forall t. Array t -> Boolean
 
 Whether or not the input array (1) contains any elements
 
-#### item :: forall t. Number -> Array t -> t
+#### item :: forall t. Number -> Array t -> Maybe t
 
-The item in the array (2) at the index (1)
+A `Something` containing the item in the array (2) at that index (1), if the index is in-bounds; otherwise, `None`
 
 #### last :: forall t. Array t -> t
 
@@ -80,9 +76,9 @@ The number of items in the input array (1)
 
 A copy of the array (2) with the mapping function (1) applied to each item
 
-#### maxBy :: forall t. (t -> Number) -> Array t -> t
+#### maxBy :: forall t. (t -> Number) -> Array t -> Maybe t
 
-The item of the array (2) that generates the largest number when the function (1) is applied to it; `undefined` if an empty array
+A `Something` containing the item of the array (2) that generates the largest number when the function (1) is applied to it; `None` if the array is empty
 
 #### singleton :: forall t. t -> Array t
 
@@ -184,13 +180,17 @@ The argument, but, where the argument required *n* single-argument applications,
 
 ## maybe
 
-### None :: None
+### None :: Maybe Nothing
 
 An empty `Maybe`
 
 ### Something :: forall t. t -> Maybe t
 
 A `Maybe` containing the argument
+
+#### filter :: forall t. (t -> Boolean) -> Maybe t -> Maybe t
+
+If the supplied value (2) is a `Something` that contains a value that evaluates to `false` when the predicate (1) is run on it, then `None`; otherwise, the supplied value
 
 #### flatMap :: forall t u. (t -> Maybe u) -> Maybe t -> Maybe u
 
@@ -207,6 +207,10 @@ Whether or not the argument is a `Something`
 #### map :: forall t u. (t -> u) -> Maybe t -> Maybe u
 
 If the supplied value (2) is a `Something`, then a new `Something` that contains the result of the contained value of the original `Something` applied to the function (1); otherwise, `None`
+
+#### maybe :: forall t. t -> Maybe t
+
+If the supplied value (1) is nullary (e.g. `null`, `undefined`), then `None`; otherwise a `Something` containing the value
 
 #### toArray :: forall t. Maybe t -> Array t
 
@@ -239,6 +243,10 @@ A shallow copy of the input object
 #### keys :: Object _ -> Array String
 
 The enumerable field names of the input object
+
+#### lookup :: forall t. String -> Object t -> Maybe t
+
+A `Something` containing the value in the object (2) for that key (1), if the object is defined for that key; otherwise, `None`
 
 #### pairs :: forall t. Object t -> Array (String, t)
 
