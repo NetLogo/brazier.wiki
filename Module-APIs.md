@@ -4,6 +4,10 @@
 
 Whether or not the predicate (1) holds for all values within the array (2)
 
+#### concat :: forall t. Array t -> Array t -> Array t
+
+The subject array (2) with the values of the topic array (1) sequentially appended to its end
+
 #### contains :: forall t. t -> Array t -> Boolean
 
 Whether or not the array (2) contains the element (1)
@@ -60,6 +64,10 @@ A pair of the first item of the array (1) (`undefined` if an empty array) and an
 
 Whether or not the input array (1) contains any elements
 
+#### item :: forall t. Number -> Array t -> t
+
+The item in the array (2) at the index (1)
+
 #### last :: forall t. Array t -> t
 
 The last item of the array (1); `undefined` if an empty array
@@ -75,6 +83,10 @@ A copy of the array (2) with the mapping function (1) applied to each item
 #### maxBy :: forall t. (t -> Number) -> Array t -> t
 
 The item of the array (2) that generates the largest number when the function (1) is applied to it; `undefined` if an empty array
+
+#### singleton :: forall t. t -> Array t
+
+An array whose one item is the argument
 
 #### sortBy :: forall t. (t -> Comparable) -> Array t -> Array t
 
@@ -138,6 +150,18 @@ Whether or not the two arguments are equivalent
 
 ## function
 
+#### apply :: forall t u. (t -> u) -> t -> u
+
+The result of calling the function (1) with the value (2) as its sole argument.
+
+#### constantly :: forall t. t -> Unit -> t
+
+A function that always returns the argument
+
+#### curry :: (? -> ?) -> Function?
+
+The argument, but where the argument required a single *n*-argument application, instead requiring *n* single-argument applications
+
 #### flip :: forall t u v. (t -> u -> v) -> (u -> t -> v)
 
 The input binary function with its two arguments flipped in order
@@ -150,7 +174,49 @@ The value passed in
 
 A function that is the left-to-right composition of all functions passed as arguments
 
+#### tee :: forall t u v. (t -> u) -> (t -> v) -> t -> (u, v)
+
+A pair, where the first item is the result of applying the item (3) to the first function (1), and the second item is the result of applying the item (3) to the second function (2)
+
+#### uncurry :: Function? -> (? -> ?)
+
+The argument, but, where the argument required *n* single-argument applications, instead requiring a single *n*-argument application
+
+## maybe
+
+### None :: None
+
+An empty `Maybe`
+
+### Something :: forall t. t -> Maybe t
+
+A `Maybe` containing the argument
+
+#### flatMap :: forall t u. (t -> Maybe u) -> Maybe t -> Maybe u
+
+If the supplied value (2) is a `Something`, then the result of the contained value of the original `Something` applied to the function (1); otherwise, `None`
+
+#### fold :: forall t u. (Unit -> u) -> (t -> u) -> Maybe t -> u
+
+If the supplied value (3) is a `Something`, then the result of applying its contained value to the mapping function (2); otherwise, the result of running the default function (1)
+
+#### isSomething :: Maybe _ -> Boolean
+
+Whether or not the argument is a `Something`
+
+#### map :: forall t u. (t -> u) -> Maybe t -> Maybe u
+
+If the supplied value (2) is a `Something`, then a new `Something` that contains the result of the contained value of the original `Something` applied to the function (1); otherwise, `None`
+
+#### toArray :: forall t. Maybe t -> Array t
+
+If the argument is a `Something`, then an array whose single item is that contained in the `Something`; otherwise, an empty array
+
 ## number
+
+#### multiply :: Number -> Number -> Number
+
+The product of the two arguments
 
 #### plus :: Number -> Number -> Number
 
