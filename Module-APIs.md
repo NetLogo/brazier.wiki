@@ -6,7 +6,7 @@ Whether or not the predicate (1) holds for all values within the array (2)
 
 #### concat :: forall t. Array t -> Array t -> Array t
 
-The subject array (2) with the values of the topic array (1) sequentially appended to its end
+The first array (1) with the values of the second array (2) sequentially appended to its end
 
 #### contains :: forall t. t -> Array t -> Boolean
 
@@ -79,6 +79,10 @@ A copy of the array (2) with the mapping function (1) applied to each item
 #### maxBy :: forall t. (t -> Number) -> Array t -> Maybe t
 
 A `Something` containing the item of the array (2) that generates the largest number when the function (1) is applied to it; `None` if the array is empty
+
+#### reverse :: forall t. Array t -> Array t
+
+A new array, which consists of the items from the input array (1) in reverse order
 
 #### singleton :: forall t. t -> Array t
 
